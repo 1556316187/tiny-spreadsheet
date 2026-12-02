@@ -21,8 +21,8 @@ const X=n=>{if(!Array.isArray(n))return n;const t=n[0];if(t=="m")return q6;if(t=
 if(t=="u"){const o=n[1],v=X(n[2]);if(F(v))return v;const x=TN(v);if(F(x))return x;const r=o=="n"?-x:x/100;return I(r)?r:q1;}
 const o=n[1],a=X(n[2]),b=X(n[3]);if(F(a))return a;if(F(b))return b;
 if(o=="&")return TT(a)+TT(b);
-if(BP(o)==1){const x=MC(a,b),y=MC(b,a),d=R(x)-R(y),c=d||CV(x,y);return eval("c"+(o=="="?"==":o=="<>"?"!=":o)+"0");}
-const x=TN(a);if(F(x))return x;const y=TN(b);if(F(y))return y;const r=o=="^"?x**y:eval(x+o+" "+y);if(o=="/"&&y==0)return q2;if(o=="^"&&x==0)return y==0?q1:y<0?q2:0;return I(r)?r:q1;};
+if(BP(o)==1){const x=MC(a,b),y=MC(b,a),d=R(x)-R(y),c=d||CV(x,y);return o==="="?c===0:o==="<>"?c!==0:o==="<"?c<0:o===">"?c>0:o==="<="?c<=0:c>=0;}
+const x=TN(a);if(F(x))return x;const y=TN(b);if(F(y))return y;const r=o=="^"?x**y:[x+y,x-y,x*y,x/y,x**y]["+-*/^".indexOf(o)];if(o=="/"&&y==0)return q2;if(o=="^"&&x==0)return y==0?q1:y<0?q2:0;return I(r)?r:q1;};
 const NR=n=>{if(typeof n!="object"||!/^[rg]/.test(n[0]))return null;const[a,b]=RC(n[1]);if(n[0]=="r")return[a,a,b,b];const[c,d]=RC(n[2]);return[a<c?a:c,a<c?c:a,b<d?b:d,b<d?d:b];};
 const TB2=n=>{const q=NR(n);if(!q)return null;const[a,b,c,d]=q;return[d-c+1,b-a+1,(r,e)=>W(RM(a+e,c+r))];};
 const LK=(v,n,g,ty)=>{let z=-1;for(let i=0;i<n;i++){const x=g(i);if(x==null||F(x)||typeof x!=typeof v)continue;const c=CV(x,v);if(ty){if(c*ty>0)break;z=i;}else if(!c)return i;}return z;};
